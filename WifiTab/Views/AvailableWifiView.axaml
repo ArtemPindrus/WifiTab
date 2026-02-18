@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:WifiTab.ViewModels"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             mc:Ignorable="d" 
+             d:DesignWidth="400" 
+             d:DesignHeight="80"
+             x:Class="WifiTab.Views.AvailableWifiView"
+             x:DataType="viewmodels:AvailableWifiViewModel"
+             VerticalContentAlignment="Center">
+    <Grid RowDefinitions="Auto, *">
+		<StackPanel Orientation="Horizontal">
+            <ui:SymbolIcon Symbol="Wifi4"
+                           FontSize="50"/>
+            <TextBlock Text="{Binding Name}"/>
+        </StackPanel>
+
+        <Button Content="Connect" 
+                Grid.Row="1" 
+                HorizontalAlignment="Right"
+                Command="{Binding ConnectCommand}"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WifiTab.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        mc:Ignorable="d" 
+        Width="400"
+        Height="450"
+        CanResize="False"
+        SystemDecorations="None"
+        ShowInTaskbar="False"
+        Deactivated="Window_Deactivated"
+        x:Class="WifiTab.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="WifiTab">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal">
+            <ComboBox ItemsSource="{Binding Interfaces}"
+                      SelectedItem="{Binding SelectedInterface}"
+                      Width="300">
+                <ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Description}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Button Command="{Binding UpdateAvailableNetworksCommand}">
+				<ui:SymbolIcon Symbol="Refresh"
+                           FontSize="18"
+                           ToolTip.Tip="Refresh available networks"/>
+            </Button>
+        </StackPanel>
+
+        <ui:ProgressRing Grid.Row="1"
+                         IsVisible="{Binding IsUpdatingNetworks}"/>
+
+        <ItemsControl Grid.Row="1"
+                      ItemsSource="{Binding AvailableWifis}">
+        </ItemsControl>
+    </Grid>
+</Window>
