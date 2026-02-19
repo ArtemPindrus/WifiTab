@@ -1,21 +1,25 @@
-<Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="WifiTab.App"
-             x:DataType="local:App"
-             xmlns:sty="using:FluentAvalonia.Styling"
-             xmlns:local="using:WifiTab"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+<Application
+    x:Class="WifiTab.App"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WifiTab"
+    xmlns:sty="using:FluentAvalonia.Styling"
+    x:DataType="local:App"
+    RequestedThemeVariant="Default">
+    <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
     <TrayIcon.Icons>
         <TrayIcons>
-		    <TrayIcon Icon="/Assets/wifi.ico"
-                      Command="{Binding ShowMainWindowCommand}">
+            <TrayIcon
+                Command="{Binding ShowMainWindowCommand}"
+                Icon="/Assets/wifi.ico">
                 <TrayIcon.Menu>
-					<NativeMenu>
-                        <NativeMenuItem Header="Show"
-                                        Command="{Binding ShowMainWindowCommand}"/>
-                        <NativeMenuItem Header="Close"
-                                        Command="{Binding CloseAppCommand}"/>
+                    <NativeMenu>
+                        <NativeMenuItem
+                            Command="{Binding ShowMainWindowCommand}"
+                            Header="Show" />
+                        <NativeMenuItem
+                            Command="{Binding CloseAppCommand}"
+                            Header="Close" />
                     </NativeMenu>
                 </TrayIcon.Menu>
             </TrayIcon>
@@ -23,9 +27,9 @@
     </TrayIcon.Icons>
 
     <Application.DataTemplates>
-        <local:ViewLocator/>
+        <local:ViewLocator />
     </Application.DataTemplates>
-  
+
     <Application.Styles>
         <!--<FluentTheme />-->
         <sty:FluentAvaloniaTheme />
