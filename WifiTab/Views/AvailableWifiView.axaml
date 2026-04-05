@@ -7,12 +7,14 @@
     xmlns:ui="using:FluentAvalonia.UI.Controls"
     xmlns:viewmodels="using:WifiTab.ViewModels"
     VerticalContentAlignment="Center"
-    d:DesignHeight="80"
+    d:DesignHeight="100"
     d:DesignWidth="400"
     x:DataType="viewmodels:AvailableWifiViewModel"
     mc:Ignorable="d">
     <Grid RowDefinitions="Auto, *">
-        <StackPanel Orientation="Horizontal">
+        <StackPanel
+            Margin="0,0,0,10"
+            Orientation="Horizontal">
             <ui:SymbolIcon
                 FontSize="50"
                 Symbol="Wifi4" />
